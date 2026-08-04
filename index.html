@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Location &amp; Directory System</title>
+<meta name="description" content="Find, compare and navigate to hospitals near you with real-time locations, ratings and directions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-hlds navbar-expand-lg">
+  <div class="container">
+    <a class="brand-mark" href="index.html">
+      <svg class="pulse-badge" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" fill="var(--primary-tint)"/>
+        <path d="M6 21h4l2.5-7 4 14 3-10 2 3h12.5" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M20 27c0 0 6-4 6-8.2A3.8 3.8 0 0020 16a3.8 3.8 0 00-6 2.8C14 23 20 27 20 27z" fill="var(--secondary)"/>
+      </svg>
+      Hospital
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="directory.html">Directory</a></li>
+        <li class="nav-item"><a class="nav-link" href="map.html">Live Map</a></li>
+        <li class="nav-item"><a class="nav-link" href="emergency.html">Emergency</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+        <button class="theme-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+        <a href="admin/login.html" class="btn btn-outline-custom btn-sm-pill d-none d-md-inline-flex">
+          <i class="fa-solid fa-user-shield me-1"></i>Admin
+        </a>
+        <a href="emergency.html" class="btn btn-danger-custom btn-sm-pill">
+          <i class="fa-solid fa-phone-volume me-1"></i>Emergency
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="hero-badge"><span class="dot"></span>Live hospital data for Bauchi State</span>
+        <h1 class="display-font mt-3">Find the nearest hospital, <span style="color:var(--primary)">in seconds.</span></h1>
+        <p class="lead mt-3">Hospital pinpoints your location and matches you with nearby hospitals, clinics and specialists — with directions, contact numbers and real reviews in one place.</p>
+
+        <form id="heroSearchForm" class="search-bar my-4" role="search">
+          <i class="fa-solid fa-magnifying-glass text-muted-custom"></i>
+          <input id="heroSearchInput" type="text" placeholder="Search hospital, clinic or specialization…" aria-label="Search hospitals">
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+
+        <div class="hero-actions">
+          <button class="btn btn-success-custom" onclick="locateMe(this)"><i class="fa-solid fa-location-crosshairs me-2"></i>Use My Location</button>
+          <a href="directory.html" class="btn btn-white"><i class="fa-solid fa-list-ul me-2"></i>Nearby Hospitals</a>
+          <a href="emergency.html" class="btn btn-outline-custom"><i class="fa-solid fa-phone me-2"></i>Emergency Call</a>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="map-mock">
+          <svg viewBox="0 0 480 380" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="480" height="380" fill="var(--light)"/>
+            <path d="M-10 260 C 100 220, 180 300, 300 250 S 500 220 500 260" stroke="var(--border)" stroke-width="26" fill="none"/>
+            <path d="M-10 120 C 120 160, 220 60, 340 110 S 500 150 500 100" stroke="var(--border)" stroke-width="18" fill="none"/>
+            <path d="M120 -10 C 160 100, 60 200, 130 390" stroke="var(--border)" stroke-width="14" fill="none"/>
+            <path d="M-10 260 C 100 220, 180 300, 300 250 S 500 220 500 260" stroke="#fff" stroke-width="3" stroke-dasharray="10 10" fill="none" opacity=".6"/>
+
+            <g class="map-pin" style="animation-delay:.1s">
+              <path d="M240 150c0 22-24 46-24 46s-24-24-24-46a24 24 0 1148 0z" fill="var(--primary)"/>
+              <circle cx="216" cy="150" r="9" fill="#fff"/>
+            </g>
+            <g class="map-pin" style="animation-delay:.25s">
+              <path d="M120 210c0 18-19 37-19 37s-19-19-19-37a19 19 0 1138 0z" fill="var(--secondary)"/>
+              <circle cx="101" cy="210" r="7" fill="#fff"/>
+            </g>
+            <g class="map-pin" style="animation-delay:.4s">
+              <path d="M360 230c0 18-19 37-19 37s-19-19-19-37a19 19 0 1138 0z" fill="var(--secondary)"/>
+              <circle cx="341" cy="230" r="7" fill="#fff"/>
+            </g>
+            <g class="map-pin" style="animation-delay:.55s">
+              <path d="M330 130c0 15-16 31-16 31s-16-16-16-31a16 16 0 1132 0z" fill="var(--primary)"/>
+              <circle cx="314" cy="130" r="6" fill="#fff"/>
+            </g>
+
+            <circle cx="200" cy="290" r="6" fill="var(--primary)"/>
+            <circle cx="200" cy="290" r="14" fill="none" stroke="var(--primary)" stroke-width="2" opacity=".5"/>
+          </svg>
+          <div class="stat-chip chip-hospitals"><i class="fa-solid fa-hospital text-primary me-1"></i> 42 hospitals nearby</div>
+          <div class="stat-chip chip-you"><span class="you-dot"></span> You are here</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <svg class="pulse-divider" viewBox="0 0 1200 46" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0 23 H480 L500 5 L520 40 L545 23 H700 C 720 23, 725 40, 745 23 S 770 6 790 23 H1200"/>
+  </svg>
+</header>
+
+<!-- ============ STATS ============ -->
+<section class="section-sm bg-light-custom">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-hospital"></i></div>
+          <div class="stat-num" data-count="42">0</div>
+          <div class="stat-label">Registered Hospitals</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-user-doctor"></i></div>
+          <div class="stat-num" data-count="186" data-suffix="+">0</div>
+          <div class="stat-label">Specialists Listed</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-truck-medical"></i></div>
+          <div class="stat-num" data-count="19">0</div>
+          <div class="stat-label">Emergency Centers</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEARBY HOSPITALS ============ -->
+<section class="section">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+      <div>
+        <span class="eyebrow">Nearby</span>
+        <h2 class="section-title">Hospitals close to you</h2>
+        <p class="section-lead">A snapshot of top-rated facilities near your current location.</p>
+      </div>
+      <a href="directory.html" class="btn btn-outline-custom mt-3 mt-md-0">View Full Directory <i class="fa-solid fa-arrow-right ms-1"></i></a>
+    </div>
+    <div class="row g-4" id="homeHospitalGrid"></div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section bg-light-custom">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow justify-content-center">How it works</span>
+      <h2 class="section-title">Three steps to the care you need</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-card text-center">
+          <div class="feature-icon mx-auto"><i class="fa-solid fa-location-crosshairs"></i></div>
+          <h5>1. Share your location</h5>
+          <p class="text-muted-custom mb-0">Allow location access or search a hospital, area or specialization manually.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card text-center">
+          <div class="feature-icon mx-auto"><i class="fa-solid fa-list-check"></i></div>
+          <h5>2. Compare options</h5>
+          <p class="text-muted-custom mb-0">Filter by distance, rating, category and specialization to find the right fit.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card text-center">
+          <div class="feature-icon mx-auto"><i class="fa-solid fa-route"></i></div>
+          <h5>3. Get directions</h5>
+          <p class="text-muted-custom mb-0">Follow turn-by-turn directions by foot, car or motorcycle straight to the hospital.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section">
+  <div class="container">
+    <div class="rounded-xl p-5 text-center" style="background:linear-gradient(135deg,var(--primary) 0%, var(--secondary) 100%);">
+      <h2 class="text-white mb-2">In a medical emergency?</h2>
+      <p class="text-white-50 mb-4">Reach the nearest emergency center and ambulance service with one tap.</p>
+      <a href="emergency.html" class="btn btn-white"><i class="fa-solid fa-phone-volume me-2"></i>Go to Emergency Page</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer-hlds">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="brand-mark text-white mb-3">
+          <svg class="pulse-badge" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="19" fill="rgba(255,255,255,.08)"/>
+            <path d="M6 21h4l2.5-7 4 14 3-10 2 3h12.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M20 27c0 0 6-4 6-8.2A3.8 3.8 0 0020 16a3.8 3.8 0 00-6 2.8C14 23 20 27 20 27z" fill="var(--secondary)"/>
+          </svg>
+          Hospital
+        </div>
+        <p class="text-muted-custom" style="max-width:320px;">A hospital location &amp; directory system built to connect people with nearby healthcare, faster.</p>
+        <div class="socials mt-3">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Explore</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          <li><a href="directory.html">Directory</a></li>
+          <li><a href="map.html">Live Map</a></li>
+          <li><a href="emergency.html">Emergency</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Company</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          <li><a href="about.html">Project Aim</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="admin/login.html">Admin Login</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6>Project Info</h6>
+        <p class="mb-1">Developer: Zakariyya Muhammed Abdulaziz</p>
+        <p class="mb-1">Department of Computer Science</p>
+        <p class="mb-0">Abubakar Tatari Ali Polytechnic, Bauchi State</p>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+      <span>&copy; 2026 Hospital &middot; Academic Session 2025/2026</span>
+      <span>Powered by Google Maps API</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

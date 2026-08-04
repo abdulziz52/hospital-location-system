@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About the Project | Hospital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-hlds navbar-expand-lg">
+  <div class="container">
+    <a class="brand-mark" href="index.html">
+      <svg class="pulse-badge" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" fill="var(--primary-tint)"/>
+        <path d="M6 21h4l2.5-7 4 14 3-10 2 3h12.5" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M20 27c0 0 6-4 6-8.2A3.8 3.8 0 0020 16a3.8 3.8 0 00-6 2.8C14 23 20 27 20 27z" fill="var(--secondary)"/>
+      </svg>
+      Hospital
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="directory.html">Directory</a></li>
+        <li class="nav-item"><a class="nav-link" href="map.html">Live Map</a></li>
+        <li class="nav-item"><a class="nav-link" href="emergency.html">Emergency</a></li>
+        <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+        <button class="theme-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+        <a href="emergency.html" class="btn btn-danger-custom btn-sm-pill"><i class="fa-solid fa-phone-volume me-1"></i>Emergency</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" style="padding-bottom:2rem;">
+  <div class="container py-5">
+    <span class="eyebrow">About the project</span>
+    <h1 class="display-font mt-2" style="font-size:clamp(2rem,3.5vw,2.7rem);">Built to close the gap between people and nearby care</h1>
+    <p class="lead mt-3" style="max-width:680px;">This is an ND Computer Science final year project that applies the Google Maps API to a real, everyday problem: knowing where the nearest hospital is, and how to actually get there.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-6">
+        <span class="eyebrow">Project aim</span>
+        <h2 class="section-title">One clear goal</h2>
+        <p class="text-muted-custom">To design and implement a web-based Hospital Location and Directory System that uses the Google Maps API to help members of the public locate, evaluate and navigate to the nearest appropriate hospital in real time.</p>
+
+        <span class="eyebrow mt-4 d-inline-flex">Importance</span>
+        <h2 class="section-title">Why this matters</h2>
+        <p class="text-muted-custom">In many Nigerian communities, locating the nearest functional hospital during an emergency still relies on word of mouth. A searchable, map-driven directory reduces the time between a medical need and reaching the right facility — time that can directly affect patient outcomes. It also gives hospitals a simple public listing for contact details, services and operating hours.</p>
+      </div>
+
+      <div class="col-lg-6">
+        <span class="eyebrow">Objectives</span>
+        <h2 class="section-title">What the system sets out to do</h2>
+        <ul class="obj-list">
+          <li><span class="obj-num">01</span><span>Allow users to detect their current location and view nearby hospitals on an interactive map.</span></li>
+          <li><span class="obj-num">02</span><span>Provide a searchable, filterable directory of hospitals with contact details, ratings and specializations.</span></li>
+          <li><span class="obj-num">03</span><span>Generate turn-by-turn directions and estimated travel time by walking, driving or motorcycle.</span></li>
+          <li><span class="obj-num">04</span><span>Give administrators a dashboard to manage hospital records, categories, users and reviews.</span></li>
+          <li><span class="obj-num">05</span><span>Provide instant access to emergency numbers and the nearest emergency-capable hospital.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-light-custom">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow justify-content-center">Features</span>
+      <h2 class="section-title">What the system offers</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-location-crosshairs"></i></div>
+          <h6>Live Location</h6>
+          <p class="text-muted-custom mb-0 small">Detects the user's current position to surface nearby facilities first.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-filter"></i></div>
+          <h6>Smart Filters</h6>
+          <p class="text-muted-custom mb-0 small">Search and filter by name, location, category and specialization.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-route"></i></div>
+          <h6>Route Navigation</h6>
+          <p class="text-muted-custom mb-0 small">Turn-by-turn directions with distance and time estimates.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-star"></i></div>
+          <h6>Ratings &amp; Reviews</h6>
+          <p class="text-muted-custom mb-0 small">Community ratings help users compare facilities at a glance.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-truck-medical"></i></div>
+          <h6>Emergency Access</h6>
+          <p class="text-muted-custom mb-0 small">One-tap calling for ambulance, police and fire services.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-heart"></i></div>
+          <h6>Favorites</h6>
+          <p class="text-muted-custom mb-0 small">Save frequently visited hospitals for quick access later.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-gauge-high"></i></div>
+          <h6>Admin Dashboard</h6>
+          <p class="text-muted-custom mb-0 small">Manage hospitals, categories, users and reviews from one place.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+          <h6>Fully Responsive</h6>
+          <p class="text-muted-custom mb-0 small">Optimized for mobile, tablet and desktop use.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow justify-content-center">Technology stack</span>
+      <h2 class="section-title">Tools used to build this system</h2>
+    </div>
+    <div class="row g-3 justify-content-center text-center">
+      <div class="col-6 col-md-3 col-lg-2"><div class="feature-card py-4"><i class="fa-brands fa-html5 fa-2x mb-2" style="color:#E44D26"></i><div class="fw-semibold small">HTML5</div></div></div>
+      <div class="col-6 col-md-3 col-lg-2"><div class="feature-card py-4"><i class="fa-brands fa-css3-alt fa-2x mb-2" style="color:#264DE4"></i><div class="fw-semibold small">CSS3</div></div></div>
+      <div class="col-6 col-md-3 col-lg-2"><div class="feature-card py-4"><i class="fa-brands fa-js fa-2x mb-2" style="color:#F0DB4F"></i><div class="fw-semibold small">JavaScript</div></div></div>
+      <div class="col-6 col-md-3 col-lg-2"><div class="feature-card py-4"><i class="fa-brands fa-php fa-2x mb-2" style="color:#777BB4"></i><div class="fw-semibold small">PHP</div></div></div>
+      <div class="col-6 col-md-3 col-lg-2"><div class="feature-card py-4"><i class="fa-solid fa-database fa-2x mb-2" style="color:var(--primary)"></i><div class="fw-semibold small">MySQL</div></div></div>
+      <div class="col-6 col-md-3 col-lg-2"><div class="feature-card py-4"><i class="fa-solid fa-map-location-dot fa-2x mb-2" style="color:var(--secondary)"></i><div class="fw-semibold small">Maps API</div></div></div>
+      <div class="col-6 col-md-3 col-lg-2"><div class="feature-card py-4"><i class="fa-brands fa-bootstrap fa-2x mb-2" style="color:#7952B3"></i><div class="fw-semibold small">Bootstrap 5</div></div></div>
+      <div class="col-6 col-md-3 col-lg-2"><div class="feature-card py-4"><i class="fa-solid fa-server fa-2x mb-2" style="color:var(--ink)"></i><div class="fw-semibold small">XAMPP</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-hlds">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="brand-mark text-white mb-3">Hospital</div>
+        <p class="text-muted-custom" style="max-width:320px;">A hospital location &amp; directory system built to connect people with nearby healthcare, faster.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Explore</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          <li><a href="directory.html">Directory</a></li>
+          <li><a href="map.html">Live Map</a></li>
+          <li><a href="emergency.html">Emergency</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Company</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6>Project Info</h6>
+        <p class="mb-1">Developer: Zakariyya Muhammed Abdulaziz</p>
+        <p class="mb-1">Department of Computer Science</p>
+        <p class="mb-0">Abubakar Tatari Ali Polytechnic, Bauchi State</p>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+      <span>&copy; 2026 Hospital &middot; Academic Session 2025/2026</span>
+      <span>Powered by Google Maps API</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

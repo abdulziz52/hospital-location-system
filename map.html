@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Map | Hospital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-hlds navbar-expand-lg">
+  <div class="container">
+    <a class="brand-mark" href="index.html">
+      <svg class="pulse-badge" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" fill="var(--primary-tint)"/>
+        <path d="M6 21h4l2.5-7 4 14 3-10 2 3h12.5" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M20 27c0 0 6-4 6-8.2A3.8 3.8 0 0020 16a3.8 3.8 0 00-6 2.8C14 23 20 27 20 27z" fill="var(--secondary)"/>
+      </svg>
+      Hospital
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="directory.html">Directory</a></li>
+        <li class="nav-item"><a class="nav-link active" href="map.html">Live Map</a></li>
+        <li class="nav-item"><a class="nav-link" href="emergency.html">Emergency</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+        <button class="theme-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+        <a href="emergency.html" class="btn btn-danger-custom btn-sm-pill"><i class="fa-solid fa-phone-volume me-1"></i>Emergency</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="section-sm pb-0">
+  <div class="container">
+    <div class="breadcrumb-custom"><a href="index.html">Home</a> / Live Map</div>
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
+      <div>
+        <span class="eyebrow">Live map</span>
+        <h1 class="section-title" style="font-size:clamp(1.8rem,3vw,2.3rem);">Explore hospitals around you</h1>
+      </div>
+      <div class="text-muted-custom small mb-2">
+        <i class="fa-solid fa-circle-info me-1"></i>Interactive layer will connect to the Google Maps JavaScript API in the backend phase.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-3">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Map -->
+      <div class="col-lg-8">
+        <div class="map-canvas-mock">
+          <svg viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+            <rect width="900" height="640" fill="var(--light)"/>
+            <path d="M-10 480 C 200 420, 340 560, 560 470 S 900 420 900 480" stroke="var(--border)" stroke-width="30" fill="none"/>
+            <path d="M-10 220 C 220 300, 420 120, 640 200 S 900 260 900 180" stroke="var(--border)" stroke-width="20" fill="none"/>
+            <path d="M260 -10 C 320 200, 140 380, 260 650" stroke="var(--border)" stroke-width="16" fill="none"/>
+            <path d="M620 -10 C 560 180, 700 340, 610 650" stroke="var(--border)" stroke-width="14" fill="none"/>
+
+            <g class="map-pin"><path d="M460 260c0 26-28 54-28 54s-28-28-28-54a28 28 0 1156 0z" fill="var(--primary)"/><circle cx="432" cy="260" r="10" fill="#fff"/></g>
+            <g class="map-pin" style="animation-delay:.15s"><path d="M240 380c0 20-21 42-21 42s-21-22-21-42a21 21 0 1142 0z" fill="var(--secondary)"/><circle cx="219" cy="380" r="8" fill="#fff"/></g>
+            <g class="map-pin" style="animation-delay:.3s"><path d="M660 400c0 20-21 42-21 42s-21-22-21-42a21 21 0 1142 0z" fill="var(--secondary)"/><circle cx="639" cy="400" r="8" fill="#fff"/></g>
+            <g class="map-pin" style="animation-delay:.45s"><path d="M600 200c0 17-18 36-18 36s-18-19-18-36a18 18 0 1136 0z" fill="var(--secondary)"/><circle cx="582" cy="200" r="7" fill="#fff"/></g>
+            <g class="map-pin" style="animation-delay:.6s"><path d="M350 160c0 17-18 36-18 36s-18-19-18-36a18 18 0 1136 0z" fill="var(--danger)"/><circle cx="332" cy="160" r="7" fill="#fff"/></g>
+            <g class="map-pin" style="animation-delay:.75s"><path d="M540 500c0 17-18 36-18 36s-18-19-18-36a18 18 0 1136 0z" fill="var(--secondary)"/><circle cx="522" cy="500" r="7" fill="#fff"/></g>
+
+            <circle cx="400" cy="440" r="7" fill="var(--primary)"/>
+            <circle cx="400" cy="440" r="16" fill="none" stroke="var(--primary)" stroke-width="2" opacity=".5"/>
+          </svg>
+
+          <div class="map-controls-float">
+            <button title="Zoom in"><i class="fa-solid fa-plus"></i></button>
+            <button title="Zoom out"><i class="fa-solid fa-minus"></i></button>
+            <button title="My location" onclick="locateMe(this)"><i class="fa-solid fa-location-crosshairs"></i></button>
+            <button title="Satellite view" onclick="showToast('Satellite view enabled')"><i class="fa-solid fa-satellite"></i></button>
+            <button title="Street view" onclick="showToast('Street view opened')"><i class="fa-solid fa-street-view"></i></button>
+            <button title="Toggle traffic" onclick="showToast('Traffic layer toggled')"><i class="fa-solid fa-car"></i></button>
+          </div>
+
+          <div class="map-legend">
+            <div><span class="legend-dot" style="background:var(--primary)"></span>You</div>
+            <div><span class="legend-dot" style="background:var(--secondary)"></span>Open hospital</div>
+            <div><span class="legend-dot" style="background:var(--danger)"></span>Closed hospital</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Route panel -->
+      <div class="col-lg-4">
+        <div class="route-panel mb-4">
+          <h6 class="mb-3"><i class="fa-solid fa-route me-2 text-primary"></i>Get directions</h6>
+          <label class="form-label">From</label>
+          <input type="text" class="form-control mb-3" value="My current location">
+          <label class="form-label">To</label>
+          <select class="form-select mb-3">
+            <option>Bauchi State Specialist Hospital</option>
+            <option>Abubakar Tafawa Balewa Teaching Hospital</option>
+            <option>Grace Medical Centre</option>
+            <option>St. Luke's Community Hospital</option>
+          </select>
+
+          <label class="form-label">Travel mode</label>
+          <div class="mode-toggle mb-3" id="modeToggle">
+            <button class="active" data-mode="driving"><i class="fa-solid fa-car-side me-1"></i>Driving</button>
+            <button data-mode="walking"><i class="fa-solid fa-person-walking me-1"></i>Walking</button>
+            <button data-mode="motorcycle"><i class="fa-solid fa-motorcycle me-1"></i>Motorcycle</button>
+          </div>
+
+          <button class="btn btn-primary w-100" onclick="calcRoute()"><i class="fa-solid fa-diamond-turn-right me-2"></i>Start Navigation</button>
+
+          <div id="routeResult" class="mt-3 d-none">
+            <div class="d-flex justify-content-between p-3 rounded-xl" style="background:var(--light);">
+              <div><div class="text-muted-custom small">Distance</div><div class="fw-bold" id="routeDistance">1.2 km</div></div>
+              <div><div class="text-muted-custom small">Est. time</div><div class="fw-bold" id="routeTime">6 mins</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="route-panel">
+          <h6 class="mb-3"><i class="fa-solid fa-list-ol me-2 text-primary"></i>Turn-by-turn</h6>
+          <div id="directionsList">
+            <p class="text-muted-custom small mb-0">Choose a destination and tap <strong>Start Navigation</strong> to preview the route.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-hlds">
+  <div class="container">
+    <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2" style="border-top:none; margin-top:0; padding-top:0;">
+      <span>&copy; 2026 Hospital &middot; Academic Session 2025/2026</span>
+      <span>Powered by Google Maps API</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.querySelectorAll("#modeToggle button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#modeToggle button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+  });
+
+  const STEPS = {
+    driving: [
+      "Head north on Yandoka Road for 400 m",
+      "Turn right onto Ahmadu Bello Way",
+      "Continue for 800 m, then arrive at destination on the right"
+    ],
+    walking: [
+      "Head north on the footpath for 300 m",
+      "Cross Ahmadu Bello Way at the pedestrian crossing",
+      "Continue straight for 600 m to reach the hospital gate"
+    ],
+    motorcycle: [
+      "Head north on Yandoka Road for 350 m",
+      "Take the service lane onto Ahmadu Bello Way",
+      "Continue for 700 m, then arrive at destination"
+    ]
+  };
+
+  function calcRoute() {
+    const mode = document.querySelector("#modeToggle button.active").dataset.mode;
+    const distances = { driving: ["1.2 km", "6 mins"], walking: ["1.0 km", "13 mins"], motorcycle: ["1.1 km", "5 mins"] };
+    document.getElementById("routeDistance").textContent = distances[mode][0];
+    document.getElementById("routeTime").textContent = distances[mode][1];
+    document.getElementById("routeResult").classList.remove("d-none");
+
+    const list = document.getElementById("directionsList");
+    list.innerHTML = STEPS[mode].map((s, i) => `
+      <div class="d-flex gap-2 py-2 ${i < STEPS[mode].length - 1 ? 'border-bottom' : ''}" style="border-color:var(--border) !important;">
+        <span class="obj-num" style="min-width:1.6rem;font-size:.9rem;">${i + 1}</span>
+        <span class="small">${s}</span>
+      </div>`).join("");
+    showToast("Route calculated");
+  }
+</script>
+</body>
+</html>
